@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>TNT Admin | Topnotchthriftz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<!-- ============================================================
+     LOGIN SCREEN
+     ============================================================ -->
+<div id="loginScreen" class="login-screen">
+  <div class="login-bg" aria-hidden="true">
+    <div class="login-orb orb-1"></div>
+    <div class="login-orb orb-2"></div>
+    <div class="login-grid"></div>
+  </div>
+
+  <div class="login-card">
+    <div class="login-logo">
+      <span class="logo-text">TNT</span>
+      <span class="logo-dot"></span>
+    </div>
+    <h1 class="login-title">Admin Portal</h1>
+    <p class="login-sub">Sign in to manage your store</p>
+
+    <form id="loginForm" class="login-form" novalidate>
+      <div class="form-group">
+        <label class="form-label" for="loginEmail">Email Address</label>
+        <div class="input-wrap">
+          <span class="input-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </span>
+          <input type="email" id="loginEmail" class="form-input" placeholder="admin@topnotchthriftz.com" autocomplete="email" />
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label class="form-label" for="loginPassword">Password</label>
+        <div class="input-wrap input-wrap--password">
+          <span class="input-icon">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          </span>
+          <input type="password" id="loginPassword" class="form-input" placeholder="••••••••••" autocomplete="current-password" />
+          <button type="button" id="togglePwd" class="toggle-pwd" aria-label="Toggle password">
+            <svg id="eyeShow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg id="eyeHide" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="loginError" class="login-error" role="alert" aria-live="polite"></div>
+
+      <button type="submit" id="loginBtn" class="btn-login">
+        <span id="loginBtnText">SIGN IN →</span>
+        <div id="loginSpinner" class="btn-spinner hidden"></div>
+      </button>
+    </form>
+
+    <a href="index.html" class="login-store-link">← Back to Store</a>
+
+    <div class="login-hint">
+      <p>Demo credentials:</p>
+      <code>admin@topnotchthriftz.com</code>
+      <code>Topnotch@Admin123</code>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================
+     ADMIN DASHBOARD
+     ============================================================ -->
+<div id="adminApp" class="admin-app hidden">
+
+  <!-- Top Header -->
+  <header class="admin-header" id="adminHeader">
+    <div class="admin-header-left">
+      <div class="admin-logo">
+        <span class="logo-text">TNT</span>
+        <span class="admin-badge">ADMIN</span>
+      </div>
+    </div>
+    <div class="admin-header-right">
+      <span class="admin-user" id="adminUserEmail">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        admin@topnotchthriftz.com
+      </span>
+      <a href="index.html" target="_blank" class="btn-header btn-view-store">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        View Store
+      </a>
+      <button id="logoutBtn" class="btn-header btn-logout">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Logout
+      </button>
+    </div>
+  </header>
+
+  <main class="admin-main" id="adminMain">
+
+    <!-- Stats Row -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="stat-card-icon">📦</div>
+        <div class="stat-card-body">
+          <span class="stat-value" id="statTotal">0</span>
+          <span class="stat-label">Total Products</span>
+        </div>
+      </div>
+      <div class="stat-card stat-green">
+        <div class="stat-card-icon">✅</div>
+        <div class="stat-card-body">
+          <span class="stat-value" id="statAvailable">0</span>
+          <span class="stat-label">Available</span>
+        </div>
+      </div>
+      <div class="stat-card stat-pink">
+        <div class="stat-card-icon">🔴</div>
+        <div class="stat-card-body">
+          <span class="stat-value" id="statSold">0</span>
+          <span class="stat-label">Sold Out</span>
+        </div>
+      </div>
+      <div class="stat-card stat-yellow">
+        <div class="stat-card-icon">💰</div>
+        <div class="stat-card-body">
+          <span class="stat-value" id="statValue">₹0</span>
+          <span class="stat-label">Inventory Value</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADD PRODUCT SECTION -->
+    <section class="admin-section" id="addSection">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Add New Product</h2>
+          <p class="section-sub">Upload a new 1-of-1 item to your store</p>
+        </div>
+        <button class="btn-collapse" id="toggleFormBtn" aria-expanded="true">
+          <span id="toggleFormText">Collapse</span>
+          <svg id="toggleFormIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 15l-6-6-6 6"/></svg>
+        </button>
+      </div>
+
+      <div id="addFormWrap">
+        <form id="addProductForm" class="product-form" novalidate>
+          <div class="form-grid">
+
+            <!-- Title -->
+            <div class="form-group col-full">
+              <label class="form-label" for="productTitle">Product Title <span class="req">*</span></label>
+              <input type="text" id="productTitle" class="form-input" placeholder="e.g. Vintage Flannel Plaid Shirt" required />
+            </div>
+
+            <!-- Category -->
+            <div class="form-group">
+              <label class="form-label" for="productCategory">Category <span class="req">*</span></label>
+              <select id="productCategory" class="form-select" required>
+                <option value="">— Select Category —</option>
+                <option value="shirts">👔 Shirts</option>
+                <option value="tshirts">👕 T-Shirts</option>
+                <option value="denim">👖 Denim</option>
+                <option value="rare">✨ Rare Finds</option>
+                <option value="retro">📼 Retro Collection</option>
+                <option value="womens">👠 Women's Hub</option>
+              </select>
+            </div>
+
+            <!-- Price -->
+            <div class="form-group">
+              <label class="form-label" for="productPrice">Price (₹ INR) <span class="req">*</span></label>
+              <div class="input-wrap input-wrap--prefix">
+                <span class="input-prefix">₹</span>
+                <input type="number" id="productPrice" class="form-input" placeholder="999" min="1" step="1" required />
+              </div>
+            </div>
+
+            <!-- Condition -->
+            <div class="form-group">
+              <label class="form-label" for="productCondition">Condition Rating <span class="req">*</span></label>
+              <select id="productCondition" class="form-select" required>
+                <option value="">— Select Condition —</option>
+                <option value="5">⭐⭐⭐⭐⭐ — Mint (Like New)</option>
+                <option value="4">⭐⭐⭐⭐ — Great (Minor Wear)</option>
+                <option value="3">⭐⭐⭐ — Good (Light Wear)</option>
+                <option value="2">⭐⭐ — Fair (Visible Wear)</option>
+                <option value="1">⭐ — Poor (Heavy Wear)</option>
+              </select>
+            </div>
+
+            <!-- Tag -->
+            <div class="form-group">
+              <label class="form-label" for="productTag">Badge / Tag</label>
+              <select id="productTag" class="form-select">
+                <option value="">No Badge</option>
+                <option value="NEW DROP">🟢 NEW DROP</option>
+                <option value="1-OF-1">✨ 1-OF-1</option>
+                <option value="RARE">🟡 RARE</option>
+                <option value="HOT">🔴 HOT</option>
+                <option value="Y2K">🟣 Y2K</option>
+                <option value="MINT">🔵 MINT</option>
+              </select>
+            </div>
+
+            <!-- isSold Toggle -->
+            <div class="form-group">
+              <label class="form-label">Availability</label>
+              <div class="toggle-wrap">
+                <label class="toggle-switch">
+                  <input type="checkbox" id="productIsSold" />
+                  <span class="toggle-track"><span class="toggle-thumb"></span></span>
+                </label>
+                <span class="toggle-label" id="addSoldLabel">Available for Purchase</span>
+              </div>
+            </div>
+
+            <!-- Measurements -->
+            <div class="form-group col-full">
+              <label class="form-label">Measurements</label>
+              <div class="measurements-grid">
+                <div class="meas-field">
+                  <label class="meas-label">Chest</label>
+                  <input type="text" id="measChest" class="form-input" placeholder='e.g. 44"' />
+                </div>
+                <div class="meas-field">
+                  <label class="meas-label">Length</label>
+                  <input type="text" id="measLength" class="form-input" placeholder='e.g. 28"' />
+                </div>
+                <div class="meas-field">
+                  <label class="meas-label">Shoulder</label>
+                  <input type="text" id="measShoulder" class="form-input" placeholder='e.g. 17"' />
+                </div>
+              </div>
+              <p class="form-hint">Leave blank for items where measurement doesn't apply (e.g. some denim)</p>
+            </div>
+
+            <!-- Image Upload -->
+            <div class="form-group col-full">
+              <label class="form-label">Product Image</label>
+              <div class="img-type-tabs">
+                <label class="img-type-tab">
+                  <input type="radio" name="imageType" value="file" id="imgTypeFile" checked />
+                  <span>📁 Upload File</span>
+                </label>
+                <label class="img-type-tab">
+                  <input type="radio" name="imageType" value="url" id="imgTypeUrl" />
+                  <span>🔗 Image URL</span>
+                </label>
+              </div>
+
+              <div id="fileUploadWrap" class="upload-drop-zone">
+                <input type="file" id="productImageFile" accept="image/*" class="hidden-file-input" />
+                <label for="productImageFile" class="drop-zone-label">
+                  <div class="drop-zone-icon">📸</div>
+                  <span class="drop-zone-text">Click to choose image</span>
+                  <span class="drop-zone-hint">JPG, PNG, WEBP — max 5MB</span>
+                </label>
+              </div>
+
+              <div id="urlUploadWrap" class="hidden">
+                <input type="url" id="productImageUrl" class="form-input" placeholder="https://example.com/photo.jpg" />
+              </div>
+
+              <div id="imagePreviewWrap" class="img-preview-wrap hidden">
+                <img id="imagePreview" class="img-preview" src="" alt="Preview" />
+                <div class="img-preview-info">
+                  <span id="imagePreviewName">image.jpg</span>
+                  <button type="button" id="clearImageBtn" class="btn-clear-img">✕ Remove</button>
+                </div>
+              </div>
+            </div>
+
+          </div><!-- end form-grid -->
+
+          <div class="form-actions">
+            <button type="button" id="resetAddFormBtn" class="btn-secondary">Clear Form</button>
+            <button type="submit" class="btn-primary-admin" id="addProductBtn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              ADD TO STORE
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- INVENTORY TABLE SECTION -->
+    <section class="admin-section" id="inventorySection">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title">Product Inventory</h2>
+          <p class="section-sub" id="inventoryCount">0 products in store</p>
+        </div>
+        <div class="table-toolbar">
+          <input type="search" id="tableSearch" class="table-search-input" placeholder="🔍 Search products..." />
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table class="products-table">
+          <thead>
+            <tr>
+              <th>Image</th>
+              <th>Product</th>
+              <th>Category</th>
+              <th>Price</th>
+              <th>Condition</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="productsTableBody"></tbody>
+        </table>
+
+        <div class="empty-table" id="emptyTable">
+          <div class="empty-icon">📦</div>
+          <h3>No products in store</h3>
+          <p>Add your first product using the form above</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div><!-- end adminApp -->
+
+<!-- ============================================================
+     EDIT MODAL
+     ============================================================ -->
+<div id="editModal" class="modal-overlay hidden">
+  <div class="modal-backdrop" id="modalBackdrop"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Edit product">
+    <div class="modal-header">
+      <h2 class="modal-title">Edit Product</h2>
+      <button class="modal-close" id="modalClose" aria-label="Close modal">
+        <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 1l12 12M13 1L1 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="modal-body">
+      <form id="editProductForm" class="product-form" novalidate>
+        <input type="hidden" id="editProductId" />
+        <div class="form-grid">
+
+          <div class="form-group col-full">
+            <label class="form-label" for="editTitle">Product Title *</label>
+            <input type="text" id="editTitle" class="form-input" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="editCategory">Category *</label>
+            <select id="editCategory" class="form-select" required>
+              <option value="shirts">👔 Shirts</option>
+              <option value="tshirts">👕 T-Shirts</option>
+              <option value="denim">👖 Denim</option>
+              <option value="rare">✨ Rare Finds</option>
+              <option value="retro">📼 Retro Collection</option>
+              <option value="womens">👠 Women's Hub</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="editPrice">Price (₹) *</label>
+            <div class="input-wrap input-wrap--prefix">
+              <span class="input-prefix">₹</span>
+              <input type="number" id="editPrice" class="form-input" min="1" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="editCondition">Condition *</label>
+            <select id="editCondition" class="form-select" required>
+              <option value="5">⭐⭐⭐⭐⭐ — Mint</option>
+              <option value="4">⭐⭐⭐⭐ — Great</option>
+              <option value="3">⭐⭐⭐ — Good</option>
+              <option value="2">⭐⭐ — Fair</option>
+              <option value="1">⭐ — Poor</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label" for="editTag">Badge / Tag</label>
+            <select id="editTag" class="form-select">
+              <option value="">No Badge</option>
+              <option value="NEW DROP">NEW DROP</option>
+              <option value="1-OF-1">1-OF-1</option>
+              <option value="RARE">RARE</option>
+              <option value="HOT">HOT</option>
+              <option value="Y2K">Y2K</option>
+              <option value="MINT">MINT</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Sold Status</label>
+            <div class="toggle-wrap">
+              <label class="toggle-switch">
+                <input type="checkbox" id="editIsSold" />
+                <span class="toggle-track"><span class="toggle-thumb"></span></span>
+              </label>
+              <span class="toggle-label" id="editSoldLabel">Available</span>
+            </div>
+          </div>
+
+          <div class="form-group col-full">
+            <label class="form-label">Measurements</label>
+            <div class="measurements-grid">
+              <div class="meas-field">
+                <label class="meas-label">Chest</label>
+                <input type="text" id="editChest" class="form-input" placeholder="e.g. 44&quot;" />
+              </div>
+              <div class="meas-field">
+                <label class="meas-label">Length</label>
+                <input type="text" id="editLength" class="form-input" placeholder="e.g. 28&quot;" />
+              </div>
+              <div class="meas-field">
+                <label class="meas-label">Shoulder</label>
+                <input type="text" id="editShoulder" class="form-input" placeholder="e.g. 17&quot;" />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group col-full">
+            <label class="form-label">Update Image (optional)</label>
+            <div id="editCurrentImgWrap" class="img-preview-wrap">
+              <img id="editCurrentImg" class="img-preview" src="" alt="" />
+              <span class="form-hint" style="margin:0">Current image</span>
+            </div>
+            <div style="margin-top:0.75rem; display:flex; flex-direction:column; gap:0.5rem;">
+              <input type="file" id="editImageFile" accept="image/*" class="form-input" />
+              <input type="url" id="editImageUrl" class="form-input" placeholder="Or paste new image URL" />
+            </div>
+          </div>
+
+        </div>
+        <div class="form-actions">
+          <button type="button" id="cancelEditBtn" class="btn-secondary">Cancel</button>
+          <button type="submit" class="btn-primary-admin">SAVE CHANGES</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- Delete Confirm Modal -->
+<div id="deleteModal" class="modal-overlay hidden">
+  <div class="modal-backdrop" id="deleteBackdrop"></div>
+  <div class="modal-card modal-card--sm" role="dialog" aria-modal="true">
+    <div class="modal-header">
+      <h2 class="modal-title">Delete Product?</h2>
+    </div>
+    <div class="modal-body">
+      <p class="delete-confirm-msg">Are you sure you want to delete <strong id="deleteProductName"></strong>? This cannot be undone.</p>
+      <div class="form-actions">
+        <button type="button" id="cancelDeleteBtn" class="btn-secondary">Cancel</button>
+        <button type="button" id="confirmDeleteBtn" class="btn-danger">DELETE</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="admin-toast" id="adminToast" role="alert" aria-live="polite"></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
